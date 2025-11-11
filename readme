@@ -1,0 +1,25 @@
+这个很简单 👍
+你只需要在运行命令里，把 dev-v1.1.json 改成 dev-v1.1-528.json 就行。
+也就是说：
+________________________________________
+1. 构建索引
+python -m src.build_kb --dev_file dev-v1.1-528.json --index_dir index
+________________________________________
+2. 生成预测
+python run_my_rag.py --dev_file dev-v1.1-528.json --pred_file predictions.json --index_dir index --retriever_model sentence-transformers/all-MiniLM-L6-v2 --top_k 6
+________________________________________
+3. 评估
+python evaluate-v1.1.py dev-v1.1-528.json predictions.json
+
+python -X utf8 evaluate-v1.1.py dev-v1.1-528.json predictions.json
+
+
+________________________________________
+⚠️ 注意：
+•	index/ 里的索引文件是跟数据集绑定的。如果你换成 dev-v1.1-528.json，必须重新跑一次 build_kb，否则检索会错。
+•	如果你之后还想用 dev-v1.1.json，最好给索引单独建目录，比如：
+o	index_full/ 对应 dev-v1.1.json
+o	index_528/ 对应 dev-v1.1-528.json
+这样两个版本就不会互相覆盖。
+要不要我帮你写一个小的 脚本参数增强，让你可以通过 --dataset_name 自动区分索引目录（比如 index_528/），避免手工切换？
+
