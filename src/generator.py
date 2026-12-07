@@ -74,7 +74,9 @@ class APIGenerator:
     """
     def __init__(self):
         # 仅修改：默认改为 DashScope 兼容接口与示例微调模型
-        api_key = os.environ.get("API_KEY") or "sk-adad0c8a11114ac68c0eb6d4bd5cee77"
+        api_key = os.environ.get("API_KEY", "").strip()
+        if not api_key:
+            raise ValueError("Set the API_KEY environment variable for the configured cloud API.")
         base_url = os.environ.get("BASE_URL") or "https://dashscope.aliyuncs.com/compatible-mode/v1"
         model = os.environ.get("MODEL") or "qwen3-8b-ft-202510051900-03ca"
 

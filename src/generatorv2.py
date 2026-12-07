@@ -76,7 +76,6 @@ class APIGenerator:
     """
 
     def __init__(self):
-        api_key = os.environ.get("API_KEY") or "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"
         base_url = os.environ.get("BASE_URL") or "http://localhost:11434/v1/chat/completions"
         model = os.environ.get("MODEL") or "phi4-mini:3.8b"
 
@@ -87,6 +86,9 @@ class APIGenerator:
 
         if self.use_nvidia_api:
             # NVIDIA API配置
+            api_key = os.environ.get("API_KEY", "").strip()
+            if not api_key:
+                raise ValueError("Set the API_KEY environment variable for the NVIDIA API.")
             self.api_key = api_key
             self.base_url = base_url
             self.model = model

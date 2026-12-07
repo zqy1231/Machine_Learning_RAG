@@ -45,7 +45,7 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 
 ```bash
 # 硅基流动配置
-export API_KEY="sk-zcxrjmvacntnureqhnhxyospxiovpezktlhiabbbfyuqoeek"
+export API_KEY="<your-siliconflow-api-key>"  # 使用自己新建的密钥，不要提交到 Git
 export BASE_URL="https://api.siliconflow.cn/v1"
 export MODEL="Qwen/Qwen2.5-7B-Instruct"  # 或其他支持的模型
 
@@ -209,10 +209,7 @@ model = SentenceTransformer("your-custom-model", device="cuda")
 ```
 
 ### 自定义生成器
-```python
-# 在generator.py中修改API配置
-self.client = OpenAI(
-    api_key="your-api-key",
-    base_url="your-base-url"
-)
-```
+通过环境变量配置，不需要修改 Python 源代码：
+
+- 硅基流动或阿里云 DashScope：设置 `API_KEY`、`BASE_URL` 和 `MODEL`，三者应属于同一服务。
+- `generatorv2.py`：连接 NVIDIA 时设置对应的 `API_KEY`、`BASE_URL` 和 `MODEL`；默认的本地 Ollama 不需要 `API_KEY`。
